@@ -10,7 +10,7 @@ redirect_from:
 ------
 
 Welcome to Mitsuru Kokubo's webpage.
-I'm an astronomer in the Division of Science, NAOJ. 
+I'm an astronomer. 
 My research interest includes:
     Time-Domain Astronomy, 
     Active Galaxies, 
