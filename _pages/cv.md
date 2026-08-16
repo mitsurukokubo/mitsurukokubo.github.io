@@ -17,7 +17,10 @@ Education
 
 Work experience
 ======
-* 2022 Oct-: NAOJ fellow
+* 2026 Sep - Present: Lecturer
+  * Tokyo University of Technology, Department of Liberal Arts
+
+* 2022 Oct - 2026 Aug: Project Assistant Professor (NAOJ fellow)
   * NAOJ
   * Mentor: Professor Nozomu Tominaga
 
@@ -31,9 +34,11 @@ Work experience
 
 Skills
 ======
-* Skill 1
-* Skill 2
-* Skill 3
+* Programming & Data Analysis: Python (NumPy, SciPy, Astropy, Matplotlib, scikit-learn), IDL
+* Astronomical Data Analysis: FITS, photometry, spectroscopy, image processing, time-series analysis, SED fitting
+* Observational Astronomy: Optical/IR/X-ray observations, transient and variable-source detection, AGN studies
+* Software & Tools: IRAF, XSPEC
+* Computing: Linux/Unix, shell scripting
 
 Publications
 ======
