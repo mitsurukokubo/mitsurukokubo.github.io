@@ -1,0 +1,143 @@
+# Pages CMS (https://pagescms.org) の設定。編集画面の項目をここで決めている。
+media:
+  - name: images
+    label: 画像
+    input: images
+    output: /images
+    categories: [image]
+    rename: safe
+  - name: files
+    label: PDFなどのファイル
+    input: files
+    output: /files
+    categories: [document]
+    rename: safe
+
+# 注意: 保存すると、ここに書かれていない項目はファイルから消える。
+#       ファイルに項目を手で足すときは、ここにも(必要なら hidden: true で)足すこと。
+#       settings.content.merge: true にすると消えなくなるが、空欄が "" で保存され、
+#       サイトに空のリンクが出てしまうので使わない。
+
+content:
+  - name: home
+    label: トップページ
+    type: file
+    path: _pages/about.md
+    operations: { delete: false }
+    fields:
+      - { name: title, label: 題, type: string, required: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: author_profile, type: boolean, hidden: true }
+      - { name: redirect_from, type: string, list: true, hidden: true }
+      - { name: body, label: 本文, type: rich-text, options: { media: images } }
+
+  - name: profile
+    label: プロフィール(サイドバー)
+    type: file
+    path: _data/profile.yml
+    operations: { delete: false }
+    fields:
+      - { name: name, label: 名前, type: string, required: true }
+      - { name: bio, label: 名前の下の一行, type: string }
+      - { name: employer, label: 所属, type: string }
+      - { name: location, label: 場所, type: string }
+      - { name: avatar, label: 写真, type: image, options: { media: images } }
+      - { name: email, label: メールアドレス(公開されます), type: string }
+      - { name: arxiv, label: arXiv の URL, type: string }
+      - { name: orcid, label: ORCID の URL, type: string }
+      - { name: googlescholar, label: Google Scholar の URL, type: string }
+      - { name: researchmap, label: researchmap の URL, type: string }
+      - { name: github, label: GitHub のユーザー名, type: string }
+
+  - name: publications
+    label: 論文
+    type: collection
+    path: _publications
+    filename: '{date}-{primary}.md'
+    view:
+      fields: [title, venue, date]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: 題名, type: string, required: true }
+      - name: category
+        label: 種類
+        type: select
+        required: true
+        default: manuscripts
+        options:
+          values:
+            - { value: manuscripts, label: 論文誌 }
+            - { value: conferences, label: 会議録 }
+            - { value: books, label: 書籍 }
+      - { name: date, label: 出版日, type: date, required: true }
+      - { name: venue, label: 掲載誌, type: string, required: true, description: '例: ApJ, 995, 24' }
+      - { name: citation, label: 引用表記, type: string, description: '例: Kokubo (2024), MNRAS, 529, 2131' }
+      - { name: paperurl, label: 論文の URL, type: string }
+      - { name: slidesurl, label: スライド, type: file, options: { media: files } }
+      - { name: body, label: 要旨, type: rich-text, options: { media: images } }
+
+  - name: talks
+    label: 講演
+    type: collection
+    path: _talks
+    filename: '{date}-{primary}.md'
+    # 中身が空の古いひな形
+    exclude: [2013-03-01-tutorial-1.md, 2014-02-01-talk-2.md, 2014-03-01-talk-3.md]
+    view:
+      fields: [title, venue, date]
+      primary: title
+      sort: [date, title]
+      default: { sort: date, order: desc }
+    fields:
+      - { name: title, label: 題名, type: string, required: true }
+      - { name: collection, type: string, hidden: true, default: talks }
+      - { name: permalink, type: string, hidden: true }
+      - { name: type, label: 種類, type: string, default: Talk, description: '例: Talk, Poster' }
+      - { name: date, label: 日付, type: date, required: true }
+      - { name: venue, label: 会場, type: string, required: true }
+      - { name: location, label: 開催地, type: string }
+      - { name: link, label: 会議などの URL, type: string }
+      - { name: body, label: 要旨, type: rich-text, options: { media: images } }
+
+  - name: teaching
+    label: 授業
+    type: collection
+    path: _teaching
+    filename: '{primary}.md'
+    # 中身が空の古いひな形
+    exclude: [2015-spring-teaching-2.md]
+    view:
+      fields: [title, venue]
+      primary: title
+    fields:
+      - { name: title, label: 授業名, type: string, required: true }
+      - { name: collection, type: string, hidden: true, default: teaching }
+      - { name: permalink, type: string, hidden: true }
+      - { name: date, type: string, hidden: true }
+      - { name: type, label: 種類, type: string, description: '例: Undergraduate course' }
+      - { name: venue, label: 大学, type: string, required: true }
+      - { name: location, label: 場所, type: string }
+      - { name: body, label: 説明, type: rich-text, options: { media: images } }
+
+  - name: cv
+    label: CV
+    type: file
+    path: _pages/cv.md
+    operations: { delete: false }
+    fields:
+      - { name: layout, type: string, hidden: true }
+      - { name: title, type: string, hidden: true }
+      - { name: permalink, type: string, hidden: true }
+      - { name: author_profile, type: boolean, hidden: true }
+      - { name: redirect_from, type: string, list: true, hidden: true }
+      - name: body
+        label: 本文
+        type: rich-text
+        description: '`{% include … %}` の行は、論文・講演・授業の一覧を自動で差し込む目印です。消さないでください。'
+        options:
+          media: images
+          preserve:
+            - { start: '{%', end: '%}' }
+            - { start: '{{', end: '}}' }
