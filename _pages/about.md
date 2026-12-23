@@ -1,6 +1,6 @@
 ---
 permalink: /
-title: "Mitsuru Kokubo @ NAOJ"
+title: "Mitsuru Kokubo @ Tokyo University of Technology"
 author_profile: true
 redirect_from: 
   - /about/

@@ -12,7 +12,7 @@ site_theme               : "default"
 title                    : "Mitsuru Kokubo" #"Your Name"
 title_separator          : "-"
 name                     : &name "Mitsuru Kokubo"
-description              : &description "Division of Science, NAOJ" #"personal description"
+description              : &description "Department of Liberal Arts, Tokyo University of Technology" #"personal description"
 url                      : https://mitsurukokubo.github.io # the base hostname & protocol for your site e.g. "https://[your GitHub username].github.io"
 baseurl                  : "" # the subpath of your site, e.g. "/blog"
 repository               : "mitsurukokubo/mitsurukokubo.github.io"
@@ -20,14 +20,16 @@ repository               : "mitsurukokubo/mitsurukokubo.github.io"
 # Site Author - The following control what appear as part of the author content on the side bar.
 #               If a field is blank the icon and link will not appear, otherwise it will be shown.
 #               Additional customization can be done by editing /_includes/author-profile.html
+# NOTE: the sidebar is rendered from _data/profile.yml (editable in Pages CMS).
+#       The values below are only a fallback for keys used elsewhere (e.g. footer).
 author:
   # Biographic information
   avatar           : "profile.png"
   name             : "Mitsuru Kokubo"
   pronouns         : # example: "he/him"  
-  bio              : "Division of Science, NAOJ" # "Short biography for the left-hand sidebar"
+  bio              : "Department of Liberal Arts, Tokyo University of Technology" # "Short biography for the left-hand sidebar"
   location         : "Japan"
-  employer         : "Division of Science, NAOJ"
+  employer         : "Department of Liberal Arts, Tokyo University of Technology"
   uri              : # URL
   email            : #"" 
 
